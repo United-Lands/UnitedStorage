@@ -106,13 +106,19 @@ public class StorageContainer {
     }
 
     public Container getContainer() {
-        if (container == null && location != null) {
-            var block = location.getBlock();
-            if (block.getState() instanceof Container containerState) {
-                container = containerState;
-            }
-        }
-        return container;
+    if (location == null || location.getWorld() == null) {
+        return null;
+    }
+
+    if (!location.isChunkLoaded()) {
+        return null;
+    }
+
+    if (location.getBlock().getState() instanceof Container current) {
+        return current;
+    }
+
+    return null;
     }
 
     public Long getLastInteractionTime() {
